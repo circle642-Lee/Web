@@ -71,24 +71,10 @@ const groups = [
   description="Production consulting, film & commercial media, event livestreaming, AIGC and multilingual editing across Greater China and Asia-Pacific."
 >
   <main>
-    <section class="hero">
+    <section class="services-page">
       <div class="wrap">
-        <div class="eyebrow">Our services · Greater China &amp; Asia-Pacific</div>
-        <h1>One partner.<br /><span>Across production.</span></h1>
-        <p class="hero-lead">
-          From pre-production consulting, location permits, and trilingual crew coordination to commercial films, live event broadcasts, AI production, and multilingual editing—CIRCLE PRODUCTION supports projects across Beijing, Shanghai, Shenzhen, Guangzhou, Hong Kong, Taiwan, and Asia-Pacific.
-        </p>
-        <div class="actions">
-          <a class="btn red" href="/#contact">Discuss a Project</a>
-          <a class="btn" href="/#works">View Works</a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        {groups.map((g) => (
-          <article class="svc-row">
+        {groups.map((g, idx) => (
+          <article class:list={['svc-row', { 'svc-first': idx === 0 }]}>
             <div class="kicker">{g.no}</div>
             <div>
               <h2>{g.title}</h2>
@@ -99,17 +85,28 @@ const groups = [
             </div>
           </article>
         ))}
+
+        <div class="svc-cta">
+          <a class="btn red" href="/#contact">Discuss a Project</a>
+        </div>
       </div>
     </section>
   </main>
 
   <style>
+    .services-page {
+      padding: 64px 0 92px;
+    }
     .svc-row {
       border-top: 1px solid var(--line);
       padding: 44px 0;
       display: grid;
       grid-template-columns: 110px 1fr;
       gap: 28px;
+    }
+    .svc-row.svc-first {
+      border-top: none;
+      padding-top: 8px;
     }
     .svc-row h2 {
       font: 800 clamp(28px, 3.8vw, 44px)/1.06 'Manrope', sans-serif;
@@ -131,7 +128,15 @@ const groups = [
       margin: 0 0 10px;
       break-inside: avoid;
     }
+    .svc-cta {
+      border-top: 1px solid var(--line);
+      padding-top: 40px;
+      margin-top: 8px;
+    }
     @media (max-width: 760px) {
+      .services-page {
+        padding: 40px 0 64px;
+      }
       .svc-row {
         grid-template-columns: 1fr;
         gap: 10px;

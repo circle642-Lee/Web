@@ -6,12 +6,6 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
 );
 
-function getYoutubeId(url?: string): string {
-  if (!url) return '';
-  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
-  return m ? m[1] : '';
-}
-
 function getFilterGroup(category: string): string {
   if (category === 'Luxury Hotel') return 'luxury-hotel';
   if (category === 'Fashion TVC' || category === 'Enterprise TVC' || category === 'Film & Media') return 'tvc';
@@ -35,7 +29,7 @@ const capabilities = [
 ---
 <Base
   title="CIRCLE PRODUCTION | Trilingual Asian Production"
-  description="Full-service trilingual production house in Greater China & Asia-Pacific. Luxury hospitality films, fashion & enterprise TVCs, corporate interviews, event live streaming, and AI production."
+  description="CIRCLE PRODUCTION is a trilingual, full-service production house crafting cross-time-zone commercial films, luxury hospitality narratives, live event productions, and AIGC — bridging Asia and the global stage."
 >
   <main>
     <!-- Hero with 2026 Portfolio Cover -->
@@ -43,9 +37,9 @@ const capabilities = [
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">Trilingual Asian Production · Greater China &amp; APAC</div>
-          <h1>Visual stories.<br /><span>Made to move.</span></h1>
+          <h1>Visual stories.<br /><span>Turned into reality.</span></h1>
           <p class="hero-lead">
-            CIRCLE PRODUCTION has an experienced full-service production team proficient in Mandarin, Cantonese, and English—delivering cross-time-zone commercial films, luxury hospitality stories, and live event broadcasts that connect Chinese and global brands.
+            CIRCLE PRODUCTION is a trilingual, full-service production house crafting cross-time-zone commercial films, luxury hospitality narratives, live event productions, and AIGC — bridging Asia and the global stage.
           </p>
           <p class="hero-cities">Beijing · Shanghai · Shenzhen · Guangzhou · Hong Kong · Taiwan · Asia-Pacific</p>
           <div class="actions">
@@ -72,7 +66,7 @@ const capabilities = [
       </div>
     </section>
 
-    <!-- Trusted Supplier & Past Brand Credits (from PDF Page 3) -->
+    <!-- Trusted Supplier & Past Brand Credits -->
     <div class="trusted-strip">
       <div class="wrap trusted-inner">
         <div class="trusted-row">
@@ -113,7 +107,7 @@ const capabilities = [
             <h2>Selected films &amp;<br />live productions.</h2>
           </div>
           <p>
-            Featured commercial films, luxury hospitality campaigns, corporate interviews, and flagship event live streams from our 2026 Portfolio—complete with direct video playback links and production stills.
+            Featured commercial films, luxury hospitality campaigns, corporate interviews, and flagship event live streams across Greater China and Asia-Pacific.
           </p>
         </div>
 
@@ -126,9 +120,7 @@ const capabilities = [
 
         <div class="workgrid" id="works-grid">
           {projects.map((p) => {
-            const ytId = getYoutubeId(p.data.videoUrl);
             const group = getFilterGroup(p.data.category);
-            const shortUrl = p.data.videoUrl ? p.data.videoUrl.replace(/^https?:\/\//, '') : '';
             return (
               <article class="project" data-group={group}>
                 <div class="project-media">
@@ -140,29 +132,6 @@ const capabilities = [
                     />
                   )}
                   <span class="project-cat-badge">{p.data.category}</span>
-                  {ytId ? (
-                    <button
-                      type="button"
-                      class="media-play-btn js-open-video"
-                      data-yt={ytId}
-                      data-url={p.data.videoUrl}
-                      data-title={p.data.title}
-                      aria-label={`Play ${p.data.title}`}
-                    >
-                      <span class="play-circle" aria-hidden="true">▶</span>
-                    </button>
-                  ) : (
-                    p.data.storyboard && (
-                      <button
-                        type="button"
-                        class="media-play-btn js-open-storyboard"
-                        data-img={p.data.storyboard}
-                        data-title={p.data.title}
-                        aria-label={`View production stills for ${p.data.title}`}
-                        style="background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45) 100%)"
-                      />
-                    )
-                  )}
                 </div>
 
                 <div class="project-body">
@@ -175,59 +144,18 @@ const capabilities = [
                   {p.data.client && <p class="project-client">Client: {p.data.client}</p>}
                   <p class="project-desc">{p.body.trim()}</p>
 
-                  <div class="project-actions">
-                    {p.data.videoUrl ? (
-                      <>
-                        <a
-                          class="play-link"
-                          href={p.data.videoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          ▶ Watch Video ↗
-                        </a>
-                        {ytId && (
-                          <button
-                            type="button"
-                            class="subtle-btn js-open-video"
-                            data-yt={ytId}
-                            data-url={p.data.videoUrl}
-                            data-title={p.data.title}
-                          >
-                            Inline Player
-                          </button>
-                        )}
-                        {p.data.storyboard && (
-                          <button
-                            type="button"
-                            class="subtle-btn js-open-storyboard"
-                            data-img={p.data.storyboard}
-                            data-title={`${p.data.title} — Storyboard Stills`}
-                          >
-                            Stills
-                          </button>
-                        )}
-                        <div class="video-url-hint">
-                          Playback link: <a href={p.data.videoUrl} target="_blank" rel="noopener noreferrer">{shortUrl}</a>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        {p.data.storyboard && (
-                          <button
-                            type="button"
-                            class="play-link js-open-storyboard"
-                            data-img={p.data.storyboard}
-                            data-title={`${p.data.title} — Production Stills`}
-                            style="border:0;cursor:pointer"
-                          >
-                            ⊞ View Production Stills
-                          </button>
-                        )}
-                        <a class="subtle-btn" href="#contact">Inquire Similar Shoot →</a>
-                      </>
-                    )}
-                  </div>
+                  {p.data.videoUrl && (
+                    <div class="project-actions">
+                      <a
+                        class="play-link"
+                        href={p.data.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        ▶ Watch Video
+                      </a>
+                    </div>
+                  )}
                 </div>
               </article>
             );
@@ -289,7 +217,7 @@ const capabilities = [
       </div>
     </section>
 
-    <!-- About & Founder Section (from PDF Page 3) -->
+    <!-- About & Founder Section -->
     <section class="about" id="about">
       <div class="wrap about-grid">
         <div class="founder-card">
@@ -328,7 +256,7 @@ const capabilities = [
       </div>
     </section>
 
-    <!-- Contact Section with Scannable QR Codes (from PDF Page 11) -->
+    <!-- Contact Section with Scannable QR Codes -->
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
         <div>
@@ -386,23 +314,8 @@ const capabilities = [
     </section>
   </main>
 
-  <!-- Inline Video & Storyboard Modal -->
-  <div class="modal-backdrop" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 class="modal-title" id="modal-title">Preview</h3>
-        <div class="modal-header-actions">
-          <a class="subtle-btn" id="modal-ext-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Open on YouTube ↗</a>
-          <button class="modal-close" type="button" id="modal-close" aria-label="Close modal">×</button>
-        </div>
-      </div>
-      <div class="modal-content" id="modal-content"></div>
-    </div>
-  </div>
-
   <script is:inline>
     (function () {
-      // Category filter buttons
       const filterBtns = document.querySelectorAll('.filter-btn');
       const cards = document.querySelectorAll('#works-grid .project');
       filterBtns.forEach((btn) => {
@@ -415,61 +328,6 @@ const capabilities = [
             card.classList.toggle('hidden', !match);
           });
         });
-      });
-
-      // Video & Storyboard Lightbox Modal
-      const modal = document.getElementById('media-modal');
-      const modalTitle = document.getElementById('modal-title');
-      const modalContent = document.getElementById('modal-content');
-      const modalExt = document.getElementById('modal-ext-link');
-      const modalClose = document.getElementById('modal-close');
-
-      function closeModal() {
-        modal.classList.remove('open');
-        modalContent.innerHTML = '';
-        modalExt.style.display = 'none';
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('.js-open-video').forEach((el) => {
-        el.addEventListener('click', () => {
-          const yt = el.getAttribute('data-yt');
-          const url = el.getAttribute('data-url') || '';
-          const title = el.getAttribute('data-title') || 'Video Playback';
-          modalTitle.textContent = title;
-          if (url) {
-            modalExt.href = url;
-            modalExt.style.display = 'inline-flex';
-          }
-          modalContent.innerHTML =
-            '<div class="video-embed-wrap">' +
-            '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0" ' +
-            'title="' + title.replace(/"/g, '&quot;') + '" ' +
-            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
-            '</div>';
-          modal.classList.add('open');
-          document.body.style.overflow = 'hidden';
-        });
-      });
-
-      document.querySelectorAll('.js-open-storyboard').forEach((el) => {
-        el.addEventListener('click', () => {
-          const img = el.getAttribute('data-img');
-          const title = el.getAttribute('data-title') || 'Production Stills';
-          modalTitle.textContent = title;
-          modalExt.style.display = 'none';
-          modalContent.innerHTML = '<img class="storyboard-preview" src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" />';
-          modal.classList.add('open');
-          document.body.style.overflow = 'hidden';
-        });
-      });
-
-      modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
       });
     })();
   </script>
