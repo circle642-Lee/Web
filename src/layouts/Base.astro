@@ -240,6 +240,23 @@ const {
         white-space:nowrap;
       }
       .cover-meta a:hover{text-decoration:underline}
+      .cover-meta a.cover-download{
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        padding:6px 12px;
+        border:1px solid var(--red);
+        background:rgba(215,25,32,.14);
+        color:#fff;
+        text-decoration:none;
+        transition:background .2s ease,transform .2s ease;
+      }
+      .cover-meta a.cover-download:hover{
+        background:var(--red);
+        color:#fff;
+        text-decoration:none;
+        transform:translateY(-1px);
+      }
 
       /* Trusted Supplier Strip */
       .trusted-strip{
