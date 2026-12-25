@@ -1,0 +1,476 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+
+function getYoutubeId(url?: string): string {
+  if (!url) return '';
+  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : '';
+}
+
+function getFilterGroup(category: string): string {
+  if (category === 'Luxury Hotel') return 'luxury-hotel';
+  if (category === 'Fashion TVC' || category === 'Enterprise TVC' || category === 'Film & Media') return 'tvc';
+  return 'corporate-live';
+}
+
+const capabilities = [
+  'Pre-Production / Research',
+  'Live Stream / Hybrid Event',
+  'Trilingual Crew (Mandarin / Cantonese / English)',
+  'Make-up / Styling / Art Design',
+  'QTake / DIT / Livegrade',
+  'Talent / Casting',
+  'Equipment Rental & Crane Grip',
+  'Location Scouting & Shooting Permits',
+  'Accent Speaker / Dubbing',
+  'Hard-disk Backup & Global Shipping',
+  'Commercial Photography',
+  'Corporate Interview & Documentary'
+];
+---
+<Base
+  title="CIRCLE PRODUCTION | Trilingual Asian Production"
+  description="Full-service trilingual production house in Greater China & Asia-Pacific. Luxury hospitality films, fashion & enterprise TVCs, corporate interviews, event live streaming, and AI production."
+>
+  <main>
+    <!-- Hero with 2026 Portfolio Cover -->
+    <section class="hero hero-has-bg">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Trilingual Asian Production · Greater China &amp; APAC</div>
+          <h1>Visual stories.<br /><span>Made to move.</span></h1>
+          <p class="hero-lead">
+            CIRCLE PRODUCTION has an experienced full-service production team proficient in Mandarin, Cantonese, and English—delivering cross-time-zone commercial films, luxury hospitality stories, and live event broadcasts that connect Chinese and global brands.
+          </p>
+          <p class="hero-cities">Beijing · Shanghai · Shenzhen · Guangzhou · Hong Kong · Taiwan · Asia-Pacific</p>
+          <div class="actions">
+            <a class="btn red" href="#works">Explore Works</a>
+            <a class="btn" href="#contact">Start a Project</a>
+          </div>
+        </div>
+
+        <figure class="cover-card" style="margin:0">
+          <a class="cover-frame" href="#works" aria-label="View CIRCLE PRODUCTION 2026 Portfolio Works">
+            <img
+              src="/images/portfolio-cover-2026.jpg"
+              alt="CIRCLE PRODUCTION 2026 Portfolio Cover"
+              width="1920"
+              height="1080"
+            />
+            <span class="cover-badge">2026 Portfolio</span>
+          </a>
+          <figcaption class="cover-meta">
+            <span>Full-Service Crew · On-Set &amp; Broadcast</span>
+            <a href="#works">View Works ↓</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Trusted Supplier & Past Brand Credits (from PDF Page 3) -->
+    <div class="trusted-strip">
+      <div class="wrap trusted-inner">
+        <div class="trusted-row">
+          <span class="trusted-label">Trusted Supplier</span>
+          <div class="trusted-brands">
+            <span>IBM</span>
+            <span>Google</span>
+            <span>Visa</span>
+            <span>Jumeirah Hotel</span>
+            <span>Marriott Hotel</span>
+            <span>Mercedes-Benz</span>
+          </div>
+        </div>
+        <div class="trusted-row">
+          <span class="trusted-label">Brand Experience</span>
+          <div class="trusted-brands secondary">
+            <span>NIKE</span>
+            <span>LVMH</span>
+            <span>Johnnie Walker</span>
+            <span>Giorgio Armani</span>
+            <span>Adidas</span>
+            <span>Under Armour</span>
+            <span>SPEEDO</span>
+            <span>WAC Lighting</span>
+            <span>Westin Hotel</span>
+            <span>SUBWAY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Works Section -->
+    <section id="works">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Works</div>
+            <h2>Selected films &amp;<br />live productions.</h2>
+          </div>
+          <p>
+            Featured commercial films, luxury hospitality campaigns, corporate interviews, and flagship event live streams from our 2026 Portfolio—complete with direct video playback links and production stills.
+          </p>
+        </div>
+
+        <div class="works-filters" role="tablist" aria-label="Filter works by category">
+          <button class="filter-btn active" type="button" data-filter="all">All Works ({projects.length})</button>
+          <button class="filter-btn" type="button" data-filter="luxury-hotel">Luxury Hotel</button>
+          <button class="filter-btn" type="button" data-filter="tvc">Fashion &amp; Enterprise TVC</button>
+          <button class="filter-btn" type="button" data-filter="corporate-live">Corporate &amp; Live</button>
+        </div>
+
+        <div class="workgrid" id="works-grid">
+          {projects.map((p) => {
+            const ytId = getYoutubeId(p.data.videoUrl);
+            const group = getFilterGroup(p.data.category);
+            const shortUrl = p.data.videoUrl ? p.data.videoUrl.replace(/^https?:\/\//, '') : '';
+            return (
+              <article class="project" data-group={group}>
+                <div class="project-media">
+                  {p.data.cover && (
+                    <img
+                      src={p.data.cover}
+                      alt={p.data.title}
+                      loading="lazy"
+                    />
+                  )}
+                  <span class="project-cat-badge">{p.data.category}</span>
+                  {ytId ? (
+                    <button
+                      type="button"
+                      class="media-play-btn js-open-video"
+                      data-yt={ytId}
+                      data-url={p.data.videoUrl}
+                      data-title={p.data.title}
+                      aria-label={`Play ${p.data.title}`}
+                    >
+                      <span class="play-circle" aria-hidden="true">▶</span>
+                    </button>
+                  ) : (
+                    p.data.storyboard && (
+                      <button
+                        type="button"
+                        class="media-play-btn js-open-storyboard"
+                        data-img={p.data.storyboard}
+                        data-title={p.data.title}
+                        aria-label={`View production stills for ${p.data.title}`}
+                        style="background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45) 100%)"
+                      />
+                    )
+                  )}
+                </div>
+
+                <div class="project-body">
+                  <div class="project-kicker">
+                    {p.data.category}
+                    {p.data.location ? ` · ${p.data.location}` : ''}
+                    {p.data.year ? ` · ${p.data.year}` : ''}
+                  </div>
+                  <h3>{p.data.title}</h3>
+                  {p.data.client && <p class="project-client">Client: {p.data.client}</p>}
+                  <p class="project-desc">{p.body.trim()}</p>
+
+                  <div class="project-actions">
+                    {p.data.videoUrl ? (
+                      <>
+                        <a
+                          class="play-link"
+                          href={p.data.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          ▶ Watch Video ↗
+                        </a>
+                        {ytId && (
+                          <button
+                            type="button"
+                            class="subtle-btn js-open-video"
+                            data-yt={ytId}
+                            data-url={p.data.videoUrl}
+                            data-title={p.data.title}
+                          >
+                            Inline Player
+                          </button>
+                        )}
+                        {p.data.storyboard && (
+                          <button
+                            type="button"
+                            class="subtle-btn js-open-storyboard"
+                            data-img={p.data.storyboard}
+                            data-title={`${p.data.title} — Storyboard Stills`}
+                          >
+                            Stills
+                          </button>
+                        )}
+                        <div class="video-url-hint">
+                          Playback link: <a href={p.data.videoUrl} target="_blank" rel="noopener noreferrer">{shortUrl}</a>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        {p.data.storyboard && (
+                          <button
+                            type="button"
+                            class="play-link js-open-storyboard"
+                            data-img={p.data.storyboard}
+                            data-title={`${p.data.title} — Production Stills`}
+                            style="border:0;cursor:pointer"
+                          >
+                            ⊞ View Production Stills
+                          </button>
+                        )}
+                        <a class="subtle-btn" href="#contact">Inquire Similar Shoot →</a>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Equipment Showcase -->
+    <section id="services" class="services-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">What we do</div>
+            <h2>Production<br />without borders.</h2>
+          </div>
+          <p>
+            From production consulting and shooting permits to full camera crews, live event switching, AI production, and multilingual editing across Greater China and Asia-Pacific.
+          </p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <small>01 / FILM &amp; MEDIA</small>
+            <h3>Film &amp; Commercial Production</h3>
+            <p>Luxury hotel films, fashion &amp; enterprise TVCs, corporate interviews, factory documentaries, commercial photography, VR360, and full local fixing support.</p>
+          </article>
+          <article class="service">
+            <small>02 / LIVE &amp; HYBRID</small>
+            <h3>Event &amp; Livestream Production</h3>
+            <p>Multi-camera PTZ live streaming, global tech summits, brand launches, trade shows, fashion runways, roadshows, conferences, and hybrid event broadcasts.</p>
+          </article>
+          <article class="service">
+            <small>03 / AI &amp; LOCALIZATION</small>
+            <h3>AI Production &amp; Multilingual Post</h3>
+            <p>AIGC cartoons, AI translation and voice dubbing, AI digital actors, QTake/DIT/Livegrade pipelines, and multi-language editorial versioning.</p>
+          </article>
+        </div>
+
+        <div class="equipment-panel">
+          <div class="equipment-media">
+            <img
+              src="/images/equipment-showcase.jpg"
+              alt="CIRCLE PRODUCTION Cinema Equipment, MovieBird 24 Crane and Multi-Cam Control Desk"
+              loading="lazy"
+            />
+          </div>
+          <div class="equipment-copy">
+            <div class="kicker">On-Set Equipment &amp; Crew Capabilities</div>
+            <h3>Cinema-grade grip, crane &amp; live broadcast rigs.</h3>
+            <div class="cap-tags">
+              {capabilities.map((item) => <span>{item}</span>)}
+            </div>
+            <div>
+              <a class="btn red" href="/services/">Explore Full Service Scope →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Founder Section (from PDF Page 3) -->
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="founder-card">
+          <img
+            src="/images/founder-circle-li.jpg"
+            alt="Circle Li — Founder & Production Director of CIRCLE PRODUCTION"
+            loading="lazy"
+          />
+          <div class="founder-caption">
+            <strong>Circle Li</strong>
+            <span>Founder &amp; Production Director</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="kicker">About CIRCLE</div>
+          <h2>Local insight.<br />International mindset.</h2>
+          <p>
+            CIRCLE PRODUCTION is a full-service visual and media production house built for cross-time-zone international collaboration. Every core team member is proficient in Mandarin, Cantonese, and English—helping Chinese and global brands bridge creative vision with on-the-ground execution across Beijing, Shanghai, Shenzhen, Guangzhou, Hong Kong, Taiwan, and Asia-Pacific.
+          </p>
+          <div class="milestones">
+            <div class="milestone">
+              <strong>Before 2014</strong>
+              <span>4 years photographing Johnnie Walker &amp; LVMH brand events; appointed NIKE videographer on Kobe Bryant, LeBron James &amp; Kevin Durant Asia Tour documentaries.</span>
+            </div>
+            <div class="milestone">
+              <strong>2014 – 2022</strong>
+              <span>Led cross-time-zone global productions for SPEEDO, Under Armour, Adidas, Giorgio Armani, Westin Hotel, WAC Lighting, SUBWAY, and industrial leaders.</span>
+            </div>
+            <div class="milestone">
+              <strong>2022 – Present</strong>
+              <span>Founded CIRCLE PRODUCTION, serving as a Trusted Supplier for IBM, Google, Visa, Jumeirah Hotel, Marriott Hotel, and Mercedes-Benz.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Scannable QR Codes (from PDF Page 11) -->
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="kicker">Have a project in mind?</div>
+          <h2>Let's make<br />it happen.</h2>
+          <p>
+            Need production support in Beijing, Shanghai, Shenzhen, Guangzhou, Hong Kong, Taiwan, or anywhere across Asia-Pacific? Share your brief and our trilingual producers will respond promptly.
+          </p>
+          <div class="actions">
+            <a class="btn red" href="https://wa.me/85253049020" target="_blank" rel="noopener noreferrer">Contact via WhatsApp ↗</a>
+            <a class="btn" href="mailto:circlefoto@foxmail.com">Send Email</a>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <div class="details">
+            <div>
+              <small>Email</small>
+              <a href="mailto:circlefoto@foxmail.com">circlefoto@foxmail.com</a>
+            </div>
+            <div>
+              <small>Phone / WhatsApp (HK)</small>
+              <a href="https://wa.me/85253049020" target="_blank" rel="noopener noreferrer">+852 5304 9020</a>
+            </div>
+            <div>
+              <small>Phone / WeChat (China)</small>
+              <span>+86 137 5188 2580</span>
+            </div>
+            <div>
+              <small>Facebook / Instagram</small>
+              <a href="https://www.instagram.com/circleproductionnn/" target="_blank" rel="noopener noreferrer">@circleproductionnn</a>
+            </div>
+            <div>
+              <small>Founder &amp; Production Director</small>
+              <span>Circle Li</span>
+            </div>
+            <div>
+              <small>Coverage</small>
+              <span>Greater China &amp; Asia-Pacific</span>
+            </div>
+          </div>
+
+          <div class="qr-grid">
+            <div class="qr-card">
+              <img src="/images/qr-wechat.jpg" alt="CIRCLE PRODUCTION WeChat Official Account QR Code" loading="lazy" />
+              <span>WeChat Official Account</span>
+            </div>
+            <div class="qr-card">
+              <img src="/images/qr-instagram.jpg" alt="CIRCLE PRODUCTION Instagram QR Code" loading="lazy" />
+              <span>Instagram · @circleproductionnn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inline Video & Storyboard Modal -->
+  <div class="modal-backdrop" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Preview</h3>
+        <div class="modal-header-actions">
+          <a class="subtle-btn" id="modal-ext-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Open on YouTube ↗</a>
+          <button class="modal-close" type="button" id="modal-close" aria-label="Close modal">×</button>
+        </div>
+      </div>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      // Category filter buttons
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#works-grid .project');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-group') === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Video & Storyboard Lightbox Modal
+      const modal = document.getElementById('media-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalContent = document.getElementById('modal-content');
+      const modalExt = document.getElementById('modal-ext-link');
+      const modalClose = document.getElementById('modal-close');
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modalContent.innerHTML = '';
+        modalExt.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.js-open-video').forEach((el) => {
+        el.addEventListener('click', () => {
+          const yt = el.getAttribute('data-yt');
+          const url = el.getAttribute('data-url') || '';
+          const title = el.getAttribute('data-title') || 'Video Playback';
+          modalTitle.textContent = title;
+          if (url) {
+            modalExt.href = url;
+            modalExt.style.display = 'inline-flex';
+          }
+          modalContent.innerHTML =
+            '<div class="video-embed-wrap">' +
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0" ' +
+            'title="' + title.replace(/"/g, '&quot;') + '" ' +
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
+            '</div>';
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      document.querySelectorAll('.js-open-storyboard').forEach((el) => {
+        el.addEventListener('click', () => {
+          const img = el.getAttribute('data-img');
+          const title = el.getAttribute('data-title') || 'Production Stills';
+          modalTitle.textContent = title;
+          modalExt.style.display = 'none';
+          modalContent.innerHTML = '<img class="storyboard-preview" src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" />';
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+</Base>

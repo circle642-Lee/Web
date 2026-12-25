@@ -1,0 +1,45 @@
+# Replace OWNER and REPOSITORY with your GitHub account and repository name.
+backend:
+  name: github
+  repo: OWNER/REPOSITORY
+  branch: main
+
+# Draft/review/publish workflow. Requires GitHub repository access.
+publish_mode: editorial_workflow
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "projects"
+    label: "Works"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Work Title", name: "title", widget: "string" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - "Luxury Hotel"
+          - "Fashion TVC"
+          - "Enterprise TVC"
+          - "Corporate Interview"
+          - "Event Live Streaming"
+          - "Film & Media"
+          - "Events"
+          - "Livestream"
+          - "AI Production"
+      - { label: "Client (optional)", name: "client", widget: "string", required: false }
+      - { label: "Location (optional)", name: "location", widget: "string", required: false }
+      - { label: "Year", name: "year", widget: "number", required: false, value_type: "int" }
+      - { label: "Display Order", name: "order", widget: "number", default: 99, required: false, value_type: "int" }
+      - { label: "Cover Image", name: "cover", widget: "image", required: false }
+      - { label: "Storyboard / Stills Sheet (optional)", name: "storyboard", widget: "image", required: false }
+      - { label: "Video Playback URL (YouTube / Vimeo)", name: "videoUrl", widget: "string", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: true }
+      - { label: "Draft (hide from public site)", name: "draft", widget: "boolean", default: false }
+      - { label: "Work Description", name: "body", widget: "markdown" }

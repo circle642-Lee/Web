@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+const groups = [
+  {
+    no: '01',
+    title: 'Production Consulting & Fixing',
+    intro: 'Practical pre-production planning, permits, and local coordination helping international crews work seamlessly across Greater China and Asia-Pacific.',
+    items: [
+      'Pre-production research & scheduling',
+      'Location scouting & shooting permission',
+      'Visa inquiry & production-entry guidance',
+      'ATA Carnet coordination support',
+      'Camera, crane, lighting & grip equipment rental',
+      'Trilingual crew (Mandarin / Cantonese / English) & HR staffing',
+      'Talent, casting, make-up, styling & art design',
+      'Hard-disk backup & global shipping'
+    ]
+  },
+  {
+    no: '02',
+    title: 'Media & Commercial Production',
+    intro: 'End-to-end visual storytelling—from luxury hospitality films and fashion TVCs to corporate interviews and industrial documentaries.',
+    items: [
+      'Luxury hotel & hospitality brand films',
+      'Fashion TVCs & commercial campaigns',
+      'Enterprise TVCs & corporate films',
+      'Executive & corporate interviews (with remote QTake / Zoom monitoring)',
+      'Factory & industrial documentaries',
+      'QTake / DIT / Livegrade on-set workflows',
+      'Commercial photography & VR360 stills/video'
+    ]
+  },
+  {
+    no: '03',
+    title: 'Event & Livestream Production',
+    intro: 'Creative and broadcast-grade technical production for live summits, hybrid conferences, and flagship brand moments.',
+    items: [
+      'Multi-camera livestreaming & hybrid event production',
+      'Global tech summits, conferences & seminars',
+      'Brand launches & product / service launch events',
+      'Exhibitions, trade shows & expo production',
+      'Fashion runway shows & roadshows',
+      'Event highlights & documentary coverage',
+      'Sports events, holiday parties, music events & client appreciation dinners'
+    ]
+  },
+  {
+    no: '04',
+    title: 'AIGC Production',
+    intro: 'AI-enabled creative production for scalable visual storytelling and cross-border brand campaigns.',
+    items: [
+      'AI-generated cartoon & animated content',
+      'AI translation & multilingual voice dubbing',
+      'AI actors & digital brand performers'
+    ]
+  },
+  {
+    no: '05',
+    title: 'Editing & Multilingual Localization',
+    intro: 'Post-production crafted to help brand stories travel smoothly across Asian and global markets.',
+    items: [
+      'Multi-language content editing',
+      'Accent speaker recording & dubbing',
+      'Versioning, subtitles & platform-specific deliverables'
+    ]
+  }
+];
+---
+<Base
+  title="Services | CIRCLE PRODUCTION"
+  description="Production consulting, film & commercial media, event livestreaming, AIGC and multilingual editing across Greater China and Asia-Pacific."
+>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Our services · Greater China &amp; Asia-Pacific</div>
+        <h1>One partner.<br /><span>Across production.</span></h1>
+        <p class="hero-lead">
+          From pre-production consulting, location permits, and trilingual crew coordination to commercial films, live event broadcasts, AI production, and multilingual editing—CIRCLE PRODUCTION supports projects across Beijing, Shanghai, Shenzhen, Guangzhou, Hong Kong, Taiwan, and Asia-Pacific.
+        </p>
+        <div class="actions">
+          <a class="btn red" href="/#contact">Discuss a Project</a>
+          <a class="btn" href="/#works">View Works</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        {groups.map((g) => (
+          <article class="svc-row">
+            <div class="kicker">{g.no}</div>
+            <div>
+              <h2>{g.title}</h2>
+              <p>{g.intro}</p>
+              <ul>
+                {g.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .svc-row {
+      border-top: 1px solid var(--line);
+      padding: 44px 0;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 28px;
+    }
+    .svc-row h2 {
+      font: 800 clamp(28px, 3.8vw, 44px)/1.06 'Manrope', sans-serif;
+      margin: 0 0 14px;
+    }
+    .svc-row p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 20px;
+    }
+    .svc-row ul {
+      columns: 2;
+      column-gap: 48px;
+      padding-left: 18px;
+      margin: 0;
+      color: #e2e2de;
+    }
+    .svc-row li {
+      margin: 0 0 10px;
+      break-inside: avoid;
+    }
+    @media (max-width: 760px) {
+      .svc-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 32px 0;
+      }
+      .svc-row ul {
+        columns: 1;
+      }
+    }
+  </style>
+</Base>
