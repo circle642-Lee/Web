@@ -1,7 +1,7 @@
-# Replace OWNER and REPOSITORY with your GitHub account and repository name.
+# GitHub repository used by Decap CMS.
 backend:
   name: github
-  repo: OWNER/REPOSITORY
+  repo: circle642-Lee/Web
   branch: main
 
 # Draft/review/publish workflow. Requires GitHub repository access.
