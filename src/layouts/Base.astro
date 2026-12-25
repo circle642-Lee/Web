@@ -1,7 +1,7 @@
 ---
 const {
   title = "CIRCLE PRODUCTION | Trilingual Asian Production",
-  description = "Full-service trilingual production house for luxury hospitality, TVCs, corporate films, live streaming and AI production across Greater China and Asia-Pacific."
+  description = "CIRCLE PRODUCTION is a trilingual, full-service production house crafting cross-time-zone commercial films, luxury hospitality narratives, live event productions, and AIGC — bridging Asia and the global stage."
 } = Astro.props;
 ---
 <!doctype html>
@@ -90,7 +90,7 @@ const {
       }
       nav a{transition:color .2s ease}
       nav a:hover,.textlink:hover{color:var(--red)}
-      .nav-cta{
+      nav a.nav-cta{
         padding:9px 16px;
         border:1px solid var(--red);
         color:#fff;
@@ -99,7 +99,7 @@ const {
         letter-spacing:.14em;
         transition:background .2s ease,transform .2s ease;
       }
-      .nav-cta:hover{background:var(--red);color:#fff;transform:translateY(-1px)}
+      nav a.nav-cta:hover{background:var(--red);color:#fff;transform:translateY(-1px)}
 
       /* Hero */
       .hero{
@@ -368,36 +368,6 @@ const {
         text-transform:uppercase;
         font-weight:700;
       }
-      .media-play-btn{
-        position:absolute;
-        inset:0;
-        width:100%;
-        height:100%;
-        border:0;
-        background:linear-gradient(180deg,rgba(0,0,0,.05) 45%,rgba(0,0,0,.55) 100%);
-        display:grid;
-        place-items:center;
-        cursor:pointer;
-        color:#fff;
-        padding:0;
-      }
-      .play-circle{
-        width:58px;
-        height:58px;
-        border-radius:50%;
-        background:rgba(215,25,32,.92);
-        border:2px solid rgba(255,255,255,.85);
-        display:grid;
-        place-items:center;
-        font-size:20px;
-        padding-left:3px;
-        box-shadow:0 10px 30px rgba(0,0,0,.55);
-        transition:transform .2s ease,background .2s ease;
-      }
-      .media-play-btn:hover .play-circle{
-        transform:scale(1.1);
-        background:var(--red-hover);
-      }
       .project-body{
         padding:24px 26px 26px;
         display:flex;
@@ -424,7 +394,7 @@ const {
       .project-desc{
         color:var(--muted);
         font-size:14px;
-        margin:0 0 20px;
+        margin:0;
         flex:1;
       }
       .project-actions{
@@ -432,6 +402,7 @@ const {
         flex-wrap:wrap;
         align-items:center;
         gap:10px;
+        margin-top:20px;
         padding-top:16px;
         border-top:1px solid var(--line);
       }
@@ -441,7 +412,7 @@ const {
         gap:7px;
         background:var(--red);
         color:#fff;
-        padding:9px 14px;
+        padding:10px 16px;
         font-size:11px;
         letter-spacing:.12em;
         text-transform:uppercase;
@@ -449,31 +420,6 @@ const {
         transition:background .2s ease,transform .2s ease;
       }
       .play-link:hover{background:var(--red-hover);transform:translateY(-1px)}
-      .subtle-btn{
-        display:inline-flex;
-        align-items:center;
-        gap:6px;
-        background:transparent;
-        border:1px solid var(--line-strong);
-        color:#deded8;
-        padding:8px 13px;
-        font-size:11px;
-        letter-spacing:.11em;
-        text-transform:uppercase;
-        font-weight:600;
-        cursor:pointer;
-        transition:border-color .2s ease,color .2s ease;
-      }
-      .subtle-btn:hover{border-color:var(--red);color:#fff}
-      .video-url-hint{
-        width:100%;
-        font-size:12px;
-        color:#8c8c86;
-        margin-top:4px;
-        word-break:break-all;
-      }
-      .video-url-hint a{color:#b8b8b2;text-decoration:underline;text-underline-offset:3px}
-      .video-url-hint a:hover{color:var(--red)}
 
       /* Services & Equipment */
       .services-section{background:#0d0d0d;border-top:1px solid var(--line)}
@@ -612,69 +558,6 @@ const {
         font-weight:600;
       }
 
-      /* Lightbox Modal */
-      .modal-backdrop{
-        position:fixed;
-        inset:0;
-        z-index:100;
-        background:rgba(0,0,0,.86);
-        backdrop-filter:blur(8px);
-        display:none;
-        align-items:center;
-        justify-content:center;
-        padding:24px;
-      }
-      .modal-backdrop.open{display:flex}
-      .modal-dialog{
-        width:min(1020px,100%);
-        max-height:92vh;
-        overflow:auto;
-        background:#111;
-        border:1px solid var(--line-strong);
-        box-shadow:0 30px 90px rgba(0,0,0,.8);
-      }
-      .modal-header{
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:16px;
-        padding:16px 20px;
-        border-bottom:1px solid var(--line);
-      }
-      .modal-title{font:700 17px/1.3 'Manrope',sans-serif;margin:0}
-      .modal-header-actions{display:flex;align-items:center;gap:10px}
-      .modal-close{
-        background:#1e1e1e;
-        border:1px solid #3a3a3a;
-        color:#fff;
-        width:34px;
-        height:34px;
-        font-size:18px;
-        cursor:pointer;
-        display:grid;
-        place-items:center;
-      }
-      .modal-close:hover{border-color:var(--red);color:var(--red)}
-      .modal-content{padding:18px 20px 22px}
-      .video-embed-wrap{
-        position:relative;
-        width:100%;
-        aspect-ratio:16/9;
-        background:#000;
-      }
-      .video-embed-wrap iframe{
-        position:absolute;
-        inset:0;
-        width:100%;
-        height:100%;
-        border:0;
-      }
-      .storyboard-preview{
-        width:100%;
-        display:block;
-        background:#000;
-      }
-
       /* Footer */
       footer{
         border-top:1px solid var(--line);
@@ -705,7 +588,7 @@ const {
         .nav{height:auto;min-height:70px;padding:14px 0;flex-wrap:wrap;gap:12px}
         .brand-logo{height:34px}
         nav{gap:14px;flex-wrap:wrap;font-size:11px}
-        .nav-cta{display:none}
+        nav a.nav-cta{padding:7px 12px;font-size:10px}
         .section-head{display:block}
         .section-head p{margin-top:14px}
         .workgrid,.details{grid-template-columns:1fr}
@@ -724,8 +607,7 @@ const {
           <a href="/#works">Works</a>
           <a href="/services/">Services</a>
           <a href="/#about">About</a>
-          <a href="/#contact">Contact</a>
-          <a class="nav-cta" href="/#contact">Start a Project</a>
+          <a class="nav-cta" href="/#contact">Contact</a>
         </nav>
       </div>
     </header>
