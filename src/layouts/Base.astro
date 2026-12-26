@@ -587,7 +587,7 @@ const {
       .foot{
         display:flex;
         align-items:center;
-        justify-content:space-between;
+        justify-content:flex-end;
         gap:20px;
         flex-wrap:wrap;
       }
@@ -610,7 +610,8 @@ const {
         .section-head p{margin-top:14px}
         .workgrid,.details{grid-template-columns:1fr}
         section{padding:64px 0}
-        .foot{flex-direction:column;align-items:flex-start}
+        .foot{justify-content:center}
+        .foot-brand{flex-wrap:wrap;justify-content:center;text-align:center}
       }
     </style>
   </head>
@@ -632,10 +633,9 @@ const {
     <footer>
       <div class="wrap foot">
         <div class="foot-brand">
-          <img src="/images/logo.png" alt="CIRCLE PRODUCTION" />
           <span>© {new Date().getFullYear()} CIRCLE PRODUCTION. ALL RIGHTS RESERVED.</span>
+          <img src="/images/logo.png" alt="CIRCLE PRODUCTION" />
         </div>
-        <span>MANDARIN · CANTONESE · ENGLISH · GREATER CHINA &amp; ASIA-PACIFIC</span>
       </div>
     </footer>
   </body>
