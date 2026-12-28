@@ -142,8 +142,6 @@ const capabilities = [
                 <div class="project-body">
                   <div class="project-kicker">
                     {p.data.category}
-                    {p.data.location ? ` · ${p.data.location}` : ''}
-                    {p.data.year ? ` · ${p.data.year}` : ''}
                   </div>
                   <h3>{p.data.title}</h3>
                   {p.data.client && <p class="project-client">Client: {p.data.client}</p>}
